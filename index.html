@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind theme tokens for Tech Club Studios brand palette and display/body typography
     tailwind.config = {
       theme: {
         extend: {
@@ -32,6 +33,7 @@
     };
   </script>
   <style>
+    /* Base page styling and typography */
     body {
       font-family: 'Inter', sans-serif;
       background-color: #FAF8F4;
@@ -42,6 +44,7 @@
       font-family: 'Fredoka', 'Inter', sans-serif;
     }
 
+    /* Touch-safe drawing canvas styles */
     .drawing-canvas {
       touch-action: none;
       display: block;
@@ -54,12 +57,14 @@
       cursor: cell;
     }
 
+    /* Vertical drag handle for resizing drawing boxes */
     .canvas-resize-handle {
       touch-action: none;
       user-select: none;
       cursor: ns-resize;
     }
 
+    /* Active speech-to-text microphone visual feedback */
     .dictation-listening {
       animation: pulseGlow 1.3s infinite ease-in-out;
     }
@@ -73,6 +78,7 @@
       }
     }
 
+    /* Print / Save as PDF layout rules */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -101,17 +107,10 @@
   <header class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
     <div class="bg-white rounded-2xl border-2 border-tcBorder border-b-4 border-b-tcGold shadow-sm p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div class="flex items-center gap-4">
-        <!-- Bold "TC" Monogram Badge (Clickable Home Navigation) -->
-        <button
-          type="button"
-          id="btn-tc-home-logo"
-          onclick="returnToStudioHome()"
-          aria-label="Tech Club Studios Home — Return to Studio"
-          title="Return to Tech Club Studios Home"
-          class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-tcNavy text-tcGold border-4 border-tcGold shadow-md flex items-center justify-center shrink-0 select-none cursor-pointer transition transform hover:scale-105 hover:brightness-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-tcGold/60"
-        >
+        <!-- Bold "TC" Monogram Badge -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-tcNavy text-tcGold border-4 border-tcGold shadow-md flex items-center justify-center shrink-0 select-none">
           <span class="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-none">TC</span>
-        </button>
+        </div>
         <div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-tcNavy leading-tight">
             Tech Club Studios
@@ -155,7 +154,7 @@
   <div id="status-banner" role="status" aria-live="polite" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 no-print">
     <div id="status-banner-inner" class="rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm">
       <div class="flex items-center gap-2">
-        <span id="status-banner-icon" class="font-bold">★</span>
+        <span id="status-banner-icon" class="font-bold">&#9733;</span>
         <span id="status-banner-text"></span>
       </div>
       <button type="button" onclick="hideStatusBanner()" class="text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-lg bg-white text-tcNavy border border-tcBorder hover:bg-tcCream cursor-pointer">
@@ -169,7 +168,7 @@
     <div class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-tcBorder">
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-tcNavy text-tcGold font-bold text-sm">🔑</span>
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-tcNavy text-tcGold font-bold text-sm">&#128273;</span>
           <h2 class="text-lg font-bold text-tcNavy">My Studio Setup</h2>
         </div>
         <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-tcCream text-tcNavy">
@@ -324,7 +323,7 @@
                 </svg>
               </span>
               <div>
-                <p class="text-xs font-bold uppercase tracking-wide text-tcMuted">Drawing Tools • Pick a marker color and brush size</p>
+                <p class="text-xs font-bold uppercase tracking-wide text-tcMuted">Drawing Tools &bull; Pick a marker color and brush size</p>
                 <p id="active-canvas-label" class="text-sm font-bold text-tcNavy">
                   Drawing Box: Tap any drawing box to start
                 </p>
@@ -403,7 +402,7 @@
         <div id="banner-prompt-1" class="bg-tcNavy text-white rounded-2xl p-5 sm:p-6 border-l-8 border-tcGold shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-tcGold">
-              Activity 1 • Weeks 1 &amp; 8 • Home, Community &amp; STEM
+              Activity 1 &bull; Weeks 1 &amp; 8 &bull; Home, Community &amp; STEM
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
               My STEM Map
@@ -453,7 +452,7 @@
                 <label class="text-sm sm:text-base font-bold text-tcNavy">1. At Home or With My Family</label>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="openExpandCanvasModal('p1-home')" class="px-3 py-1.5 rounded-xl bg-tcGold text-tcNavy border border-tcNavy hover:brightness-95 font-bold text-xs cursor-pointer transition flex items-center gap-1 shadow-xs">
-                    <span>⤢ Make Bigger</span>
+                    <span>&#10530; Make Bigger</span>
                   </button>
                   <button type="button" onclick="setActiveCanvas('p1-home', 'My STEM Map: At Home or With My Family')" class="px-2.5 py-1.5 rounded-xl bg-white border border-tcBorder text-xs font-bold text-tcNavy hover:bg-tcCream cursor-pointer">
                     Draw Here
@@ -463,7 +462,7 @@
               <div class="rounded-xl overflow-hidden border border-tcBorder bg-white">
                 <canvas id="canvas-p1-home" data-canvas-key="p1-home" data-label="My STEM Map: At Home or With My Family" data-height="290" class="drawing-canvas"></canvas>
                 <div data-resize-for="p1-home" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
-                  <span>⋮⋮ Drag down to make taller</span>
+                  <span>&#8942;&#8942; Drag down to make taller</span>
                 </div>
               </div>
               <!-- Upload Picture Instead / Alongside Drawing (1A) -->
@@ -472,7 +471,7 @@
                   <span class="text-xs font-bold text-tcNavy">Or upload a picture instead:</span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <label for="p1-home-photo-input" class="px-2.5 py-1.5 rounded-lg bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs cursor-pointer transition">
-                      📷 Pick Picture
+                      &#128247; Pick Picture
                     </label>
                     <button type="button" onclick="clearP1Photo('p1-home')" class="px-2.5 py-1.5 rounded-lg border border-tcBorder bg-tcBg text-tcNavy hover:bg-tcCream font-bold text-xs cursor-pointer transition">
                       Remove Picture
@@ -490,7 +489,7 @@
                 <div class="flex gap-1.5">
                   <input id="p1-home-label" type="text" placeholder="Type what you drew at home..." oninput="saveTextField('p1-home-label', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3 py-2 text-sm text-tcNavy focus:border-tcNavy focus:outline-none" />
                   <button type="button" onclick="toggleDictation('p1-home-label', this)" aria-label="Talk Into Mic for home drawing label" class="dictation-btn px-3 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition">
-                    🎤 Talk Into Mic
+                    &#127908; Talk Into Mic
                   </button>
                 </div>
               </div>
@@ -502,7 +501,7 @@
                 <label class="text-sm sm:text-base font-bold text-tcNavy">2. In My Neighborhood or Community</label>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="openExpandCanvasModal('p1-community')" class="px-3 py-1.5 rounded-xl bg-tcGold text-tcNavy border border-tcNavy hover:brightness-95 font-bold text-xs cursor-pointer transition flex items-center gap-1 shadow-xs">
-                    <span>⤢ Make Bigger</span>
+                    <span>&#10530; Make Bigger</span>
                   </button>
                   <button type="button" onclick="setActiveCanvas('p1-community', 'My STEM Map: In My Neighborhood or Community')" class="px-2.5 py-1.5 rounded-xl bg-white border border-tcBorder text-xs font-bold text-tcNavy hover:bg-tcCream cursor-pointer">
                     Draw Here
@@ -512,7 +511,7 @@
               <div class="rounded-xl overflow-hidden border border-tcBorder bg-white">
                 <canvas id="canvas-p1-community" data-canvas-key="p1-community" data-label="My STEM Map: In My Neighborhood or Community" data-height="290" class="drawing-canvas"></canvas>
                 <div data-resize-for="p1-community" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
-                  <span>⋮⋮ Drag down to make taller</span>
+                  <span>&#8942;&#8942; Drag down to make taller</span>
                 </div>
               </div>
               <!-- Upload Picture Instead / Alongside Drawing (1B) -->
@@ -521,7 +520,7 @@
                   <span class="text-xs font-bold text-tcNavy">Or upload a picture instead:</span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <label for="p1-community-photo-input" class="px-2.5 py-1.5 rounded-lg bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs cursor-pointer transition">
-                      📷 Pick Picture
+                      &#128247; Pick Picture
                     </label>
                     <button type="button" onclick="clearP1Photo('p1-community')" class="px-2.5 py-1.5 rounded-lg border border-tcBorder bg-tcBg text-tcNavy hover:bg-tcCream font-bold text-xs cursor-pointer transition">
                       Remove Picture
@@ -539,7 +538,7 @@
                 <div class="flex gap-1.5">
                   <input id="p1-community-label" type="text" placeholder="Type what you drew in your neighborhood..." oninput="saveTextField('p1-community-label', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3 py-2 text-sm text-tcNavy focus:border-tcNavy focus:outline-none" />
                   <button type="button" onclick="toggleDictation('p1-community-label', this)" aria-label="Talk Into Mic for neighborhood drawing label" class="dictation-btn px-3 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition">
-                    🎤 Talk Into Mic
+                    &#127908; Talk Into Mic
                   </button>
                 </div>
               </div>
@@ -551,7 +550,7 @@
                 <label class="text-sm sm:text-base font-bold text-tcNavy">3. At Tech Club</label>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="openExpandCanvasModal('p1-club')" class="px-3 py-1.5 rounded-xl bg-tcGold text-tcNavy border border-tcNavy hover:brightness-95 font-bold text-xs cursor-pointer transition flex items-center gap-1 shadow-xs">
-                    <span>⤢ Make Bigger</span>
+                    <span>&#10530; Make Bigger</span>
                   </button>
                   <button type="button" onclick="setActiveCanvas('p1-club', 'My STEM Map: At Tech Club')" class="px-2.5 py-1.5 rounded-xl bg-white border border-tcBorder text-xs font-bold text-tcNavy hover:bg-tcCream cursor-pointer">
                     Draw Here
@@ -561,7 +560,7 @@
               <div class="rounded-xl overflow-hidden border border-tcBorder bg-white">
                 <canvas id="canvas-p1-club" data-canvas-key="p1-club" data-label="My STEM Map: At Tech Club" data-height="290" class="drawing-canvas"></canvas>
                 <div data-resize-for="p1-club" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
-                  <span>⋮⋮ Drag down to make taller</span>
+                  <span>&#8942;&#8942; Drag down to make taller</span>
                 </div>
               </div>
               <!-- Upload Picture Instead / Alongside Drawing (1C) -->
@@ -570,7 +569,7 @@
                   <span class="text-xs font-bold text-tcNavy">Or upload a picture instead:</span>
                   <div class="flex flex-wrap items-center gap-1.5">
                     <label for="p1-club-photo-input" class="px-2.5 py-1.5 rounded-lg bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs cursor-pointer transition">
-                      📷 Pick Picture
+                      &#128247; Pick Picture
                     </label>
                     <button type="button" onclick="clearP1Photo('p1-club')" class="px-2.5 py-1.5 rounded-lg border border-tcBorder bg-tcBg text-tcNavy hover:bg-tcCream font-bold text-xs cursor-pointer transition">
                       Remove Picture
@@ -588,7 +587,7 @@
                 <div class="flex gap-1.5">
                   <input id="p1-club-label" type="text" placeholder="Type what you drew at Tech Club..." oninput="saveTextField('p1-club-label', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3 py-2 text-sm text-tcNavy focus:border-tcNavy focus:outline-none" />
                   <button type="button" onclick="toggleDictation('p1-club-label', this)" aria-label="Talk Into Mic for Tech Club drawing label" class="dictation-btn px-3 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition">
-                    🎤 Talk Into Mic
+                    &#127908; Talk Into Mic
                   </button>
                 </div>
               </div>
@@ -609,7 +608,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p1-q1" rows="2" placeholder="One thing I am really good at figuring out or making is..." oninput="saveTextField('p1-q1', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p1-q1', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition flex items-center justify-center gap-1.5">
-                <span>🎤 Talk Into Mic</span>
+                <span>&#127908; Talk Into Mic</span>
               </button>
             </div>
           </div>
@@ -621,7 +620,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p1-q2" rows="2" placeholder="Someone in my family or community who inspires me to build, fix, or ask questions is..." oninput="saveTextField('p1-q2', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p1-q2', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition flex items-center justify-center gap-1.5">
-                <span>🎤 Talk Into Mic</span>
+                <span>&#127908; Talk Into Mic</span>
               </button>
             </div>
           </div>
@@ -633,7 +632,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p1-q3" rows="2" placeholder="When I do STEM activities, I feel like..." oninput="saveTextField('p1-q3', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p1-q3', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition flex items-center justify-center gap-1.5">
-                <span>🎤 Talk Into Mic</span>
+                <span>&#127908; Talk Into Mic</span>
               </button>
             </div>
           </div>
@@ -645,7 +644,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p1-q4" rows="2" placeholder="If I could use science, technology, engineering, or math to help my community, I would build or solve..." oninput="saveTextField('p1-q4', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p1-q4', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition flex items-center justify-center gap-1.5">
-                <span>🎤 Talk Into Mic</span>
+                <span>&#127908; Talk Into Mic</span>
               </button>
             </div>
           </div>
@@ -657,7 +656,7 @@
         <div id="banner-prompt-2" class="bg-tcNavy text-white rounded-2xl p-5 sm:p-6 border-l-8 border-tcGold shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-tcGold">
-              Activity 2 • Weeks 2, 4 &amp; 6 • Hands-On Challenge Log
+              Activity 2 &bull; Weeks 2, 4 &amp; 6 &bull; Hands-On Challenge Log
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
               My Engineering Log
@@ -674,12 +673,12 @@
         <div class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-6 space-y-4">
           <div class="rounded-2xl bg-tcBg border border-tcBorder p-4 space-y-2">
             <label for="p2-challenge" class="block text-sm sm:text-base font-bold text-tcNavy">
-              Today's Tech Club Challenge:
+              Today’s Tech Club Challenge:
             </label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="p2-challenge" type="text" placeholder="Example: Solar Car, Bridge Build, Scratch Game..." oninput="saveTextField('p2-challenge', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-4 py-2.5 text-base font-medium text-tcNavy focus:border-tcNavy focus:outline-none" />
               <button type="button" onclick="toggleDictation('p2-challenge', this)" class="dictation-btn px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -689,7 +688,7 @@
               <h3 class="text-lg font-bold text-tcNavy">Part 1: Sketch Your Design or Idea</h3>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="openExpandCanvasModal('p2-sketch')" class="px-3 py-1.5 rounded-xl bg-tcGold text-tcNavy border border-tcNavy hover:brightness-95 font-bold text-xs cursor-pointer transition flex items-center gap-1 shadow-xs">
-                  <span>⤢ Make Bigger</span>
+                  <span>&#10530; Make Bigger</span>
                 </button>
                 <button type="button" onclick="setActiveCanvas('p2-sketch', 'My Engineering Log: Design Sketch')" class="px-2.5 py-1.5 rounded-xl bg-tcBg border border-tcBorder text-xs font-bold text-tcNavy hover:bg-tcCream cursor-pointer">
                   Draw Here
@@ -702,7 +701,7 @@
             <div class="rounded-2xl overflow-hidden border-2 border-tcBorder bg-white">
               <canvas id="canvas-p2-sketch" data-canvas-key="p2-sketch" data-label="My Engineering Log: Design Sketch" data-height="280" class="drawing-canvas"></canvas>
               <div data-resize-for="p2-sketch" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
-                <span>⋮⋮ Drag down to make taller</span>
+                <span>&#8942;&#8942; Drag down to make taller</span>
               </div>
             </div>
           </div>
@@ -714,7 +713,7 @@
         <div id="banner-prompt-3" class="bg-tcNavy text-white rounded-2xl p-5 sm:p-6 border-l-8 border-tcGold shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-tcGold">
-              Activity 3 • Weeks 2, 4 &amp; 6 • Project Picture &amp; Story
+              Activity 3 &bull; Weeks 2, 4 &amp; 6 &bull; Project Picture &amp; Story
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
               My Story Card
@@ -739,7 +738,7 @@
               </div>
               <div class="flex flex-wrap gap-2">
                 <label for="p3-photo-input" class="px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm cursor-pointer transition">
-                  📷 Pick Build Picture
+                  Pick Build Picture
                 </label>
                 <button type="button" onclick="clearBuildPhoto()" class="px-3.5 py-2.5 rounded-xl border border-tcBorder bg-white text-tcNavy hover:bg-tcCream font-bold text-sm cursor-pointer">
                   Remove Picture
@@ -755,7 +754,6 @@
                 </label>
                 <input id="p3-photo-id" type="text" placeholder="Example: Solar_Car_1" oninput="saveTextField('p3-photo-id', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3.5 py-2 text-sm text-tcNavy focus:border-tcNavy focus:outline-none" />
               </div>
-
               <div class="rounded-xl bg-white border border-tcBorder p-3 flex items-center justify-center min-h-[160px]">
                 <img id="p3-photo-preview" alt="Uploaded build picture preview" class="hidden max-h-48 w-auto rounded-lg object-contain" />
                 <p id="p3-photo-placeholder" class="text-sm text-tcMuted font-medium text-center">
@@ -779,7 +777,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="p3-name" type="text" placeholder="What did you name what you made?" oninput="saveTextField('p3-name', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3.5 py-2.5 text-base text-tcNavy focus:border-tcNavy focus:outline-none" />
               <button type="button" onclick="toggleDictation('p3-name', this)" class="dictation-btn px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -791,7 +789,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p3-does" rows="2" placeholder="Tell what your build or code does..." oninput="saveTextField('p3-does', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p3-does', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -803,7 +801,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p3-why" rows="2" placeholder="What gave you this cool idea?" oninput="saveTextField('p3-why', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p3-why', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -815,7 +813,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p3-role" rows="2" placeholder="How did you help or work with your team?" oninput="saveTextField('p3-role', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p3-role', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -827,7 +825,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p3-notice" rows="2" placeholder="What part are you super proud of?" oninput="saveTextField('p3-notice', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p3-notice', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -839,7 +837,7 @@
         <div id="banner-prompt-4" class="bg-tcNavy text-white rounded-2xl p-5 sm:p-6 border-l-8 border-tcGold shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-tcGold">
-              Activity 4 • Weeks 4 &amp; 8 • Showcase &amp; Future Ideas
+              Activity 4 &bull; Weeks 4 &amp; 8 &bull; Showcase &amp; Future Ideas
             </span>
             <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">
               My Tech Showcase
@@ -869,7 +867,7 @@
                 <h4 class="text-base font-bold text-tcNavy">Draw Your Favorite Project</h4>
                 <div class="flex items-center gap-2">
                   <button type="button" onclick="openExpandCanvasModal('p4-favorite-project')" class="px-3 py-1.5 rounded-xl bg-tcGold text-tcNavy border border-tcNavy hover:brightness-95 font-bold text-xs cursor-pointer transition flex items-center gap-1 shadow-xs">
-                    <span>⤢ Make Bigger</span>
+                    <span>&#10530; Make Bigger</span>
                   </button>
                   <button type="button" onclick="setActiveCanvas('p4-favorite-project', 'My Tech Showcase: My Favorite Project')" class="px-2.5 py-1.5 rounded-xl bg-white border border-tcBorder text-xs font-bold text-tcNavy hover:bg-tcCream cursor-pointer">
                     Draw Here
@@ -882,7 +880,7 @@
               <div class="rounded-xl overflow-hidden border border-tcBorder bg-white">
                 <canvas id="canvas-p4-favorite-project" data-canvas-key="p4-favorite-project" data-label="My Tech Showcase: My Favorite Project" data-height="260" class="drawing-canvas"></canvas>
                 <div data-resize-for="p4-favorite-project" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
-                  <span>⋮⋮ Drag down to make taller</span>
+                  <span>&#8942;&#8942; Drag down to make taller</span>
                 </div>
               </div>
             </div>
@@ -898,7 +896,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <label for="p4-action-image-input" class="px-3.5 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs sm:text-sm cursor-pointer transition">
-                    📷 Upload Action Image
+                    &#128247; Upload Action Image
                   </label>
                   <button type="button" onclick="clearActionImage()" class="px-3 py-2 rounded-xl border border-tcBorder bg-white text-tcNavy hover:bg-tcCream font-bold text-xs sm:text-sm cursor-pointer">
                     Remove
@@ -914,7 +912,7 @@
                 <div class="flex gap-1.5">
                   <input id="p4-action-image-caption" type="text" placeholder="Describe what is happening in your Action Image..." oninput="saveTextField('p4-action-image-caption', this.value)" class="w-full rounded-xl border border-tcBorder bg-white px-3 py-2 text-sm text-tcNavy focus:border-tcNavy focus:outline-none" />
                   <button type="button" onclick="toggleDictation('p4-action-image-caption', this)" aria-label="Talk Into Mic for Action Image caption" class="dictation-btn px-3 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition">
-                    🎤
+                    &#127908;
                   </button>
                 </div>
               </div>
@@ -943,7 +941,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p4-favorite" rows="2" placeholder="My favorite project was... because..." oninput="saveTextField('p4-favorite', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p4-favorite', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -955,7 +953,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p4-better" rows="2" placeholder="I got better at..." oninput="saveTextField('p4-better', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p4-better', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -967,7 +965,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p4-strength" rows="2" placeholder="I am good at STEM because..." oninput="saveTextField('p4-strength', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p4-strength', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -979,7 +977,7 @@
             <div class="flex flex-col sm:flex-row gap-2">
               <textarea id="p4-future" rows="2" placeholder="Next, I want to build or invent..." oninput="saveTextField('p4-future', this.value)" class="w-full rounded-xl border border-tcBorder bg-white p-3 text-base text-tcNavy focus:border-tcNavy focus:outline-none"></textarea>
               <button type="button" onclick="toggleDictation('p4-future', this)" class="dictation-btn px-4 py-3 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm shrink-0 cursor-pointer transition">
-                🎤 Talk Into Mic
+                &#127908; Talk Into Mic
               </button>
             </div>
           </div>
@@ -1015,8 +1013,9 @@
                 onclick="startVideoRecording()"
                 class="px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm cursor-pointer transition"
               >
-                ● Record Video
+                &#9210; Record Video
               </button>
+
               <button
                 type="button"
                 id="btn-stop-video"
@@ -1024,14 +1023,16 @@
                 disabled
                 class="px-4 py-2.5 rounded-xl bg-tcGreen text-white hover:brightness-95 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-sm cursor-pointer transition"
               >
-                Stop Recording
+                &#9209; Stop Recording
               </button>
+
               <label
                 for="video-file-input"
                 class="px-4 py-2.5 rounded-xl bg-white text-tcNavy border border-tcBorder hover:bg-tcCream font-bold text-sm cursor-pointer transition"
               >
-                Choose a Video to Upload
+                &#128193; Choose a Video to Upload
               </label>
+
               <input
                 id="video-file-input"
                 type="file"
@@ -1050,8 +1051,9 @@
                 disabled
                 class="px-3.5 py-2 rounded-xl bg-tcGold text-tcNavy border border-tcNavy disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-bold cursor-pointer transition"
               >
-                ⬇ Download Video Clip
+                &#11015; Download Video Clip
               </button>
+
               <button
                 type="button"
                 onclick="clearAttachedVideo()"
@@ -1070,7 +1072,7 @@
           <div class="space-y-3">
             <div id="live-camera-box" class="hidden rounded-2xl overflow-hidden border-2 border-tcGreen bg-tcNavy">
               <div class="bg-tcGreen text-white text-xs font-bold px-3 py-1.5 flex items-center justify-between">
-                <span id="recording-indicator">● Camera Ready</span>
+                <span id="recording-indicator">&#9679; Camera Ready</span>
                 <button type="button" onclick="stopCameraStream()" class="underline cursor-pointer">Close Camera</button>
               </div>
               <video id="live-camera-video" autoplay muted playsinline class="w-full max-h-64 object-cover bg-tcNavy"></video>
@@ -1100,13 +1102,13 @@
             onclick="switchView('summary')"
             class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-tcGold text-tcNavy border-2 border-tcNavy hover:brightness-95 font-bold text-base cursor-pointer transition shadow-sm"
           >
-            Finish &amp; Save My Studio →
+            Finish &amp; Save My Studio &rarr;
           </button>
         </div>
       </div>
     </div>
 
-    <!-- ==================== EXPORT/SUMMARY SHEET VIEW ==================== -->
+    <!-- ==================== EXPORT / SUMMARY SHEET VIEW ==================== -->
     <section id="summary-view" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
         <div>
@@ -1126,7 +1128,7 @@
             onclick="switchView('studio')"
             class="px-4 py-2.5 rounded-xl border border-tcBorder bg-tcBg text-tcNavy hover:bg-tcCream font-bold text-sm cursor-pointer whitespace-nowrap"
           >
-            ← Back to My Studio
+            &larr; Back to My Studio
           </button>
           <button
             type="button"
@@ -1134,14 +1136,14 @@
             onclick="saveToGoogleDrive()"
             class="px-4 py-2.5 rounded-xl bg-tcGreen text-white border-2 border-tcNavy hover:brightness-95 font-bold text-sm cursor-pointer shadow-sm whitespace-nowrap"
           >
-            ☁ Save to Google Drive
+            &#9729; Save to Google Drive
           </button>
           <button
             type="button"
             onclick="handlePrintOrSavePdf()"
             class="px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-sm cursor-pointer whitespace-nowrap"
           >
-            🖨 Print / Save as PDF
+            Print / Save as PDF
           </button>
           <button
             type="button"
@@ -1185,10 +1187,11 @@
       <div class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-7 space-y-6 print-only-sheet">
         <div class="border-b-2 border-tcGold pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-tcMuted">Tech Club Studios • Story Summary</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-tcMuted">Tech Club Studios &bull; Story Summary</p>
             <h3 id="summary-prompt-title" class="text-2xl font-bold text-tcNavy">My STEM Map</h3>
           </div>
           <div class="text-xs sm:text-sm bg-tcCream text-tcNavy border border-tcGold rounded-xl px-4 py-2.5 space-y-0.5 font-medium">
+            <p><strong>Date:</strong> <span id="summary-submission-date"></span></p>
             <p><strong>Secret Code:</strong> <span id="summary-study-code">P01</span></p>
             <p><strong>School Site:</strong> <span id="summary-site">Site A</span></p>
             <p><strong>Facilitator:</strong> <span id="summary-facilitator">Facilitator A</span></p>
@@ -1229,7 +1232,7 @@
             onclick="closeExpandCanvasModal()"
             class="lg:hidden px-4 py-2 rounded-xl bg-tcGreen text-white font-bold text-sm border border-white/30 hover:brightness-95 cursor-pointer"
           >
-            ✓ Done Drawing
+            &#10003; Done Drawing
           </button>
         </div>
 
@@ -1257,7 +1260,7 @@
           </button>
 
           <button type="button" onclick="undoExpandedCanvas()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 cursor-pointer">
-            Undo
+            &#8628; Undo
           </button>
 
           <button type="button" onclick="clearExpandedCanvas()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 text-white hover:bg-white/25 cursor-pointer">
@@ -1269,7 +1272,7 @@
             onclick="closeExpandCanvasModal()"
             class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-tcGreen text-white font-bold text-sm border border-white/30 hover:brightness-95 cursor-pointer shadow-sm"
           >
-            <span>✓ Done Drawing</span>
+            <span>&#10003; Done Drawing</span>
           </button>
         </div>
       </div>
@@ -1322,16 +1325,17 @@
   <footer class="bg-white border-t-2 border-tcBorder py-4 px-4 sm:px-6 text-xs font-semibold text-tcMuted no-print">
     <nav aria-label="Footer navigation" class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
       <a href="#about-tech-club-studios" class="hover:text-tcNavy underline-offset-4 hover:underline transition">About Tech Club Studios</a>
-      <span aria-hidden="true" class="select-none text-tcBorder">•</span>
+      <span aria-hidden="true" class="select-none text-tcBorder">&bull;</span>
       <a href="#southwest-ohio-tech-club-initiative" class="hover:text-tcNavy underline-offset-4 hover:underline transition">Southwest Ohio Tech Club Initiative</a>
-      <span aria-hidden="true" class="select-none text-tcBorder">•</span>
+      <span aria-hidden="true" class="select-none text-tcBorder">&bull;</span>
       <a href="#privacy-policy" class="hover:text-tcNavy underline-offset-4 hover:underline transition">Privacy Policy</a>
     </nav>
   </footer>
 
   <script>
     const APPS_SCRIPT_STORAGE_KEY = 'tcs_apps_script_web_app_url_v1';
-    const DEFAULT_APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/a/macros/blackboysintech.org/s/AKfycbzPIWeO6y6cTiQtrUj8gd0l4Co2iYxK150GPptQYurSybY2XK42yWddmwjHOih_d9Ae-A/exec';
+    // Configured Google Apps Script /exec endpoint for saving submissions to Google Drive
+    const DEFAULT_APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/a/macros/blackboysintech.org/s/AKfycbyYLm8qyNHelZBDSpcY83Ag4zfeT5QxfTnfbUNH8qi0cSGhs1JXcppC3a7ji5ktQ_W4MA/exec';
 
     const appState = {
       activePrompt: 1,
@@ -1361,12 +1365,12 @@
     const PROMPT_META = {
       1: {
         title: 'My STEM Map',
-        slug: 'My-STEM-Map',
+        slug: 'A1-STEMMap',
         hasCanvas: true,
         canvasKeys: [
-          { key: 'p1-home', label: '1. At Home or With My Family', itemSlug: 'home-drawing', photoSlug: 'home-photo' },
-          { key: 'p1-community', label: '2. In My Neighborhood or Community', itemSlug: 'neighborhood-drawing', photoSlug: 'neighborhood-photo' },
-          { key: 'p1-club', label: '3. At Tech Club', itemSlug: 'club-drawing', photoSlug: 'club-photo' }
+          { key: 'p1-home', label: '1. At Home or With My Family' },
+          { key: 'p1-community', label: '2. In My Neighborhood or Community' },
+          { key: 'p1-club', label: '3. At Tech Club' }
         ],
         fields: [
           { id: 'p1-home-label', label: 'Home Drawing Label' },
@@ -1380,10 +1384,10 @@
       },
       2: {
         title: 'My Engineering Log',
-        slug: 'My-Engineering-Log',
+        slug: 'A2-EngLog',
         hasCanvas: true,
         canvasKeys: [
-          { key: 'p2-sketch', label: 'Design Sketch', itemSlug: 'design-sketch', photoSlug: 'sketch-photo' }
+          { key: 'p2-sketch', label: 'Design Sketch' }
         ],
         fields: [
           { id: 'p2-challenge', label: "Today's Tech Club Challenge" }
@@ -1391,7 +1395,7 @@
       },
       3: {
         title: 'My Story Card',
-        slug: 'My-Story-Card',
+        slug: 'A3-StoryCard',
         hasCanvas: false,
         canvasKeys: [],
         fields: [
@@ -1405,10 +1409,10 @@
       },
       4: {
         title: 'My Tech Showcase',
-        slug: 'My-Tech-Showcase',
+        slug: 'A4-Showcase',
         hasCanvas: true,
         canvasKeys: [
-          { key: 'p4-favorite-project', label: 'My Favorite Project', itemSlug: 'favorite-project', photoSlug: 'favorite-project-photo' }
+          { key: 'p4-favorite-project', label: 'My Favorite Project' }
         ],
         fields: [
           { id: 'p4-action-image-caption', label: 'Action Image Caption' },
@@ -1420,10 +1424,12 @@
       }
     };
 
+    /* -------------------- Automatic Date & Standardized Filenames -------------------- */
+
     /**
-     * Formats the device's local date as YYYY-MM-DD (avoiding UTC timezone rollover).
+     * Formats a Date object as local YYYY-MM-DD so dates match the student's device day.
      */
-    function getLocalDateStamp(dateObj = new Date()) {
+    function getAutomaticDateYYYYMMDD(dateObj = new Date()) {
       const year = dateObj.getFullYear();
       const month = String(dateObj.getMonth() + 1).padStart(2, '0');
       const day = String(dateObj.getDate()).padStart(2, '0');
@@ -1431,55 +1437,71 @@
     }
 
     /**
-     * Converts text into a clean hyphenated slug for standardized filenames.
+     * Sanitizes a participant/secret code token while keeping a safe fallback.
      */
-    function toSlugSegment(rawValue, fallback = 'item') {
-      const cleaned = String(rawValue || '')
-        .trim()
-        .replace(/[^a-zA-Z0-9]+/g, '-')
-        .replace(/-+/g, '-')
-        .replace(/^-+|-+$/g, '');
-      return cleaned || fallback;
+    function sanitizeCodeToken(code) {
+      const cleaned = String(code || 'P01').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      return cleaned || 'P01';
     }
 
     /**
-     * Extracts a lowercase file extension starting with a dot, or returns a fallback extension.
+     * Returns the standardized activity slug for the given activity number (1..4).
      */
-    function getFileExtension(fileNameOrMime, fallbackExt = '.bin') {
-      const str = String(fileNameOrMime || '').trim();
-      const dotMatch = str.match(/\.([a-zA-Z0-9]{1,8})$/);
+    function getActivitySlug(promptNum = appState.activePrompt) {
+      const meta = PROMPT_META[Number(promptNum)] || PROMPT_META[1];
+      return meta.slug || `A${promptNum}-Activity`;
+    }
+
+    /**
+     * Extracts a lowercase file extension from a filename or MIME type.
+     */
+    function extractExtension(fileNameOrMime = '', fallbackExt = '.png') {
+      const nameStr = String(fileNameOrMime || '').trim();
+      const dotMatch = nameStr.match(/\.([a-zA-Z0-9]{2,5})$/);
       if (dotMatch) {
         return `.${dotMatch[1].toLowerCase()}`;
       }
-      const mimeMap = {
-        'image/png': '.png',
-        'image/jpeg': '.jpg',
-        'image/jpg': '.jpg',
-        'image/webp': '.webp',
-        'image/gif': '.gif',
-        'video/mp4': '.mp4',
-        'video/webm': '.webm',
-        'video/quicktime': '.mov',
-        'text/plain': '.txt'
-      };
-      return mimeMap[str.toLowerCase()] || fallbackExt;
+      const mimeLower = nameStr.toLowerCase();
+      if (mimeLower.includes('jpeg') || mimeLower.includes('jpg')) return '.jpg';
+      if (mimeLower.includes('png')) return '.png';
+      if (mimeLower.includes('webp')) return '.webp';
+      if (mimeLower.includes('gif')) return '.gif';
+      if (mimeLower.includes('mp4')) return '.mp4';
+      if (mimeLower.includes('quicktime') || mimeLower.includes('mov')) return '.mov';
+      if (mimeLower.includes('webm')) return '.webm';
+      return fallbackExt.startsWith('.') ? fallbackExt.toLowerCase() : `.${fallbackExt.toLowerCase()}`;
     }
 
     /**
-     * Builds standardized filenames:
+     * Builds a standardized filename in the format:
      * YYYY-MM-DD_<SecretCode>_A<ActivityNum>-<ActivitySlug>_<ItemSlug>.<ext>
      */
-    function buildStandardFileName(itemSlug, ext = '.png', promptNum = appState.activePrompt, studyCode = getStudyCode(), dateObj = new Date()) {
-      const dateStamp = getLocalDateStamp(dateObj);
-      const safeCode = toSlugSegment(studyCode, 'NO-CODE');
-      const num = Number(promptNum) || 1;
-      const meta = PROMPT_META[num] || PROMPT_META[1];
-      const activitySlug = toSlugSegment(meta.slug || meta.title, 'Activity');
-      const cleanItemSlug = toSlugSegment(itemSlug, 'item');
-      const normalizedExt = ext.startsWith('.') ? ext.toLowerCase() : `.${ext.toLowerCase()}`;
-      return `${dateStamp}_${safeCode}_A${num}-${activitySlug}_${cleanItemSlug}${normalizedExt}`;
+    function buildStandardFileName({
+      dateStr = getAutomaticDateYYYYMMDD(),
+      studyCode = getStudyCode(),
+      promptNum = appState.activePrompt,
+      itemSlug = 'Summary',
+      ext = '.txt'
+    }) {
+      const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr : getAutomaticDateYYYYMMDD();
+      const safeCode = sanitizeCodeToken(studyCode);
+      const activityTag = getActivitySlug(promptNum);
+      const safeItem = String(itemSlug || 'Item').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Item';
+      const normalizedExt = ext.startsWith('.') ? ext.toLowerCase() : `.${String(ext || 'txt').toLowerCase()}`;
+      return `${safeDate}_${safeCode}_${activityTag}_${safeItem}${normalizedExt}`;
     }
 
+    /**
+     * Updates the summary sheet date badge with the current automatic YYYY-MM-DD date.
+     */
+    function refreshSummaryDateDisplay() {
+      const dateEl = document.getElementById('summary-submission-date');
+      if (dateEl) {
+        dateEl.textContent = getAutomaticDateYYYYMMDD();
+      }
+    }
+
+    /* -------------------- Status Banner -------------------- */
     function showStatusBanner(message, tone = 'info') {
       const banner = document.getElementById('status-banner');
       const inner = document.getElementById('status-banner-inner');
@@ -1492,13 +1514,13 @@
 
       if (tone === 'saved') {
         inner.className = 'rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm bg-tcGreenSoft text-tcGreen border-tcGreen';
-        if (iconEl) iconEl.textContent = '✓';
+        if (iconEl) iconEl.textContent = '\u2713';
       } else if (tone === 'notice') {
         inner.className = 'rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm bg-tcCream text-tcNavy border-tcGold';
         if (iconEl) iconEl.textContent = '!';
       } else {
         inner.className = 'rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm bg-white text-tcNavy border-tcBorder';
-        if (iconEl) iconEl.textContent = '★';
+        if (iconEl) iconEl.textContent = '\u2605';
       }
     }
 
@@ -1507,6 +1529,7 @@
       if (banner) banner.classList.add('hidden');
     }
 
+    /* -------------------- Session & Activity Navigation -------------------- */
     function getStudyCode() {
       const selectEl = document.getElementById('study-code-select');
       const customEl = document.getElementById('study-code-custom');
@@ -1577,6 +1600,7 @@
 
     function selectPromptTab(promptNum, skipLoad = false) {
       appState.activePrompt = Number(promptNum) || 1;
+
       [1, 2, 3, 4].forEach((num) => {
         const panel = document.getElementById(`panel-prompt-${num}`);
         const tab = document.getElementById(`tab-prompt-${num}`);
@@ -1585,6 +1609,7 @@
         if (panel) {
           panel.classList.toggle('hidden', !isActive);
         }
+
         if (tab) {
           const kicker = tab.querySelector('.tab-kicker');
           const title = tab.querySelector('.tab-title');
@@ -1627,28 +1652,6 @@
       }
     }
 
-    /**
-     * Returns the user to the main Tech Club Studios home screen (studio view and Activity 1)
-     * and stops any active microphone dictation so navigation stays clean.
-     */
-    function returnToStudioHome() {
-      try {
-        if (typeof stopActiveDictation === 'function') {
-          stopActiveDictation();
-        }
-        if (appState.activeView !== 'studio') {
-          switchView('studio');
-        }
-        selectPromptTab(1);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } catch (err) {
-        switchView('studio');
-        selectPromptTab(1);
-        window.scrollTo(0, 0);
-      }
-    }
-    window.returnToStudioHome = returnToStudioHome;
-
     function setP1CanvasLayout(mode) {
       appState.p1Layout = mode;
       const container = document.getElementById('p1-canvas-container');
@@ -1689,7 +1692,7 @@
         studioView.classList.add('hidden');
         if (setupSection) setupSection.classList.add('hidden');
         summaryView.classList.remove('hidden');
-
+        refreshSummaryDateDisplay();
         const effectiveUrl = getEffectiveAppsScriptUrl();
         const urlInputEl = document.getElementById('apps-script-url-input');
         if (urlInputEl) {
@@ -1698,7 +1701,6 @@
         }
         appState.appsScriptUrl = effectiveUrl;
         updateDriveConnectionBadge();
-
         if (btnSummary) {
           btnSummary.className = 'px-4 py-3 rounded-xl font-bold text-sm sm:text-base bg-tcNavy text-white border-2 border-tcNavy hover:bg-tcNavyDark active:scale-[0.99] transition shadow-sm cursor-pointer flex items-center gap-2';
         }
@@ -1707,7 +1709,6 @@
         summaryView.classList.add('hidden');
         if (setupSection) setupSection.classList.remove('hidden');
         studioView.classList.remove('hidden');
-
         if (btnSummary) {
           btnSummary.className = 'px-4 py-3 rounded-xl font-bold text-sm sm:text-base bg-tcGold text-tcNavy border-2 border-tcNavy hover:brightness-95 active:scale-[0.99] transition shadow-sm cursor-pointer flex items-center gap-2';
         }
@@ -1717,9 +1718,7 @@
       }
     }
 
-    /*
-      Text & Feeling Chips
-    */
+    /* -------------------- Text & Feeling Chips -------------------- */
     function saveTextField(fieldId, value) {
       const rec = ensureCurrentRecord();
       rec.fields[fieldId] = value;
@@ -1747,9 +1746,7 @@
       });
     }
 
-    /*
-      HTML5 Canvas Drawing Engine
-    */
+    /* -------------------- HTML5 Canvas Drawing Engine -------------------- */
     const canvasRegistry = {};
 
     function initCanvases() {
@@ -1810,7 +1807,6 @@
       initCanvasResizeHandles();
       initExpandedCanvas();
       resizeAllCanvases(false);
-
       window.addEventListener('resize', () => {
         resizeAllCanvases(true);
         if (appState.expandedCanvasKey) {
@@ -1899,9 +1895,7 @@
       }
     }
 
-    /*
-      Expanded Fullscreen Drawing Modal
-    */
+    /* -------------------- Expanded Fullscreen Drawing Modal -------------------- */
     let expandedCanvasState = {
       drawing: false,
       lastX: 0,
@@ -1953,9 +1947,9 @@
       const entry = canvasRegistry[key];
       const modal = document.getElementById('expand-canvas-modal');
       if (!entry || !modal) return;
-
       setActiveCanvas(key, entry.label, false);
       persistCanvasData(key);
+
       appState.expandedCanvasKey = key;
       appState.expandedHistory = [];
       document.getElementById('expand-modal-title').textContent = entry.label;
@@ -2010,6 +2004,7 @@
       const targetW = modalCanvas.clientWidth || Math.round(modalCanvas.width / dpr) || 600;
       const targetH = modalCanvas.clientHeight || Math.round(modalCanvas.height / dpr) || 400;
       const ctx = modalCanvas.getContext('2d');
+
       const img = new Image();
       img.onload = () => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2046,14 +2041,12 @@
       const key = appState.expandedCanvasKey;
       const modal = document.getElementById('expand-canvas-modal');
       const modalCanvas = document.getElementById('expanded-drawing-canvas');
-
       if (key && modalCanvas && canvasRegistry[key]) {
         const finalDataUrl = modalCanvas.toDataURL('image/png');
         const rec = ensureCurrentRecord();
         rec.drawings[key] = finalDataUrl;
         resizeSingleCanvas(canvasRegistry[key], true);
       }
-
       appState.expandedCanvasKey = null;
       appState.expandedHistory = [];
       if (modal) {
@@ -2176,7 +2169,6 @@
     function setBrushSize(px, sizeKey) {
       appState.brushSize = px;
       appState.brushSizeKey = sizeKey;
-
       ['sm', 'md', 'lg'].forEach((k) => {
         const btn = document.getElementById(`size-${k}`);
         if (btn) {
@@ -2246,35 +2238,36 @@
     function downloadActiveCanvasPNG() {
       const entry = canvasRegistry[appState.activeCanvasKey];
       if (!entry) return;
-      const meta = PROMPT_META[appState.activePrompt] || PROMPT_META[1];
-      const matchedCanvas = (meta.canvasKeys || []).find((c) => c.key === entry.key);
-      const itemSlug = matchedCanvas ? matchedCanvas.itemSlug : entry.key;
-      const fileName = buildStandardFileName(itemSlug, '.png', appState.activePrompt, getStudyCode());
-
       const link = document.createElement('a');
+      const dateStr = getAutomaticDateYYYYMMDD();
+      const fileName = buildStandardFileName({
+        dateStr,
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: `${entry.key}_drawing`,
+        ext: '.png'
+      });
       link.download = fileName;
       link.href = entry.canvas.toDataURL('image/png');
       link.click();
       showStatusBanner(`Saved PNG (${fileName}) for ${entry.label}!`, 'saved');
     }
 
-    /*
-      Speech-to-Text (Web Speech API)
-    */
+    /* -------------------- Speech-to-Text (Web Speech API) -------------------- */
     function setDictationButtonListeningUI(buttonEl, listening) {
       if (!buttonEl) return;
-      const isSmallBtn = buttonEl.dataset.compactMic === 'true' || buttonEl.textContent.trim() === '🎤';
+      const isSmallBtn = buttonEl.dataset.compactMic === 'true' || buttonEl.textContent.trim() === '\u{1F3A4}' || buttonEl.textContent.trim() === '\u23F9';
       if (buttonEl.dataset.compactMic === undefined) {
         buttonEl.dataset.compactMic = isSmallBtn ? 'true' : 'false';
       }
       if (listening) {
         buttonEl.classList.remove('bg-tcNavy');
         buttonEl.classList.add('dictation-listening', 'bg-tcGreen');
-        buttonEl.innerHTML = isSmallBtn ? '🎤' : '<span>🎤 Listening...</span>';
+        buttonEl.innerHTML = isSmallBtn ? '&#9209;' : '<span>&#9209; Listening...</span>';
       } else {
         buttonEl.classList.remove('dictation-listening', 'bg-tcGreen');
         buttonEl.classList.add('bg-tcNavy');
-        buttonEl.innerHTML = isSmallBtn ? '🎤' : '<span>🎤 Talk Into Mic</span>';
+        buttonEl.innerHTML = isSmallBtn ? '&#127908;' : '<span>&#127908; Talk Into Mic</span>';
       }
     }
 
@@ -2288,6 +2281,7 @@
       if (prevBtn) {
         setDictationButtonListeningUI(prevBtn, false);
       }
+
       if (prevRec) {
         try {
           prevRec.onresult = null;
@@ -2313,7 +2307,7 @@
 
       if (!SpeechRecognition) {
         showStatusBanner(
-          "Voice typing is unavailable in this browser view. Please type the student's words into the box.",
+          'Voice typing is unavailable in this Google Apps Script view. Please type the student’s words into the box.',
           'notice'
         );
         const inputEl = document.getElementById(targetFieldId);
@@ -2358,24 +2352,27 @@
               interimTranscript += piece;
             }
           }
+
           const spoken = (finalTranscript || interimTranscript).trim();
           if (spoken && inputEl) {
             const combined = baseText ? `${baseText} ${spoken}` : spoken;
             inputEl.value = combined;
             saveTextField(targetFieldId, combined);
-          }
-          if (finalTranscript.trim()) {
-            showStatusBanner(`Heard your words: "${finalTranscript.trim()}"`, 'saved');
+            if (finalTranscript.trim()) {
+              showStatusBanner(`Heard your words: "${finalTranscript.trim()}"`, 'saved');
+            }
           }
         };
 
         recognition.onerror = (event) => {
           const errCode = event && event.error ? event.error : 'unknown';
           stopActiveDictation();
-          if (errCode === 'no-speech') {
+          if (errCode === 'not-allowed' || errCode === 'service-not-allowed' || errCode === 'audio-capture') {
+            showStatusBanner('Voice typing is unavailable in this Google Apps Script view. Please type the student’s words into the box.', 'notice');
+          } else if (errCode === 'no-speech') {
             showStatusBanner('No speech heard—tap Talk Into Mic and try speaking again, or type your words.', 'notice');
           } else {
-            showStatusBanner("Voice typing is unavailable in this view. Please type the student's words into the box.", 'notice');
+            showStatusBanner('Voice typing is unavailable in this Google Apps Script view. Please type the student’s words into the box.', 'notice');
           }
         };
 
@@ -2393,9 +2390,7 @@
       }
     }
 
-    /*
-      Part 1 STEM Map Picture Uploads
-    */
+    /* -------------------- Part 1 STEM Map Picture Uploads -------------------- */
     const P1_PHOTO_LABELS = {
       'p1-home': '1. At Home or With My Family',
       'p1-community': '2. In My Neighborhood or Community',
@@ -2405,18 +2400,24 @@
     function handleP1PhotoUpload(key, event) {
       const file = event.target.files?.[0];
       if (!file) return;
+
       if (!file.type.startsWith('image/')) {
         showStatusBanner('Please pick a picture file (like PNG or JPG)!', 'notice');
         return;
       }
+
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
-        const meta = PROMPT_META[1];
-        const slotMeta = meta.canvasKeys.find((c) => c.key === key);
-        const ext = getFileExtension(file.name || file.type, '.jpg');
-        const standardizedName = buildStandardFileName(slotMeta ? slotMeta.photoSlug : `${key}-photo`, ext, 1, getStudyCode());
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 1,
+          itemSlug: `${key}_photo`,
+          ext
+        });
         rec.p1Photos[key] = {
           name: standardizedName,
           originalName: file.name,
@@ -2465,22 +2466,28 @@
     window.handleP1PhotoUpload = handleP1PhotoUpload;
     window.clearP1Photo = clearP1Photo;
 
-    /*
-      Build Photo Upload (Activity 3)
-    */
+    /* -------------------- Build Photo Upload (Activity 3) -------------------- */
     function handleBuildPhotoUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
+
       if (!file.type.startsWith('image/')) {
         showStatusBanner('Please pick a picture file (like PNG or JPG) of your build!', 'notice');
         return;
       }
+
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
-        const ext = getFileExtension(file.name || file.type, '.jpg');
-        const standardizedName = buildStandardFileName('build-photo', ext, 3, getStudyCode());
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 3,
+          itemSlug: 'Build_photo',
+          ext
+        });
         rec.buildPhoto = {
           name: standardizedName,
           originalName: file.name,
@@ -2514,22 +2521,28 @@
       }
     }
 
-    /*
-      Action Image Upload (Activity 4)
-    */
+    /* -------------------- Action Image Upload (Activity 4) -------------------- */
     function handleActionImageUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
+
       if (!file.type.startsWith('image/')) {
         showStatusBanner('Please pick a picture file (like PNG or JPG) for your Action Image!', 'notice');
         return;
       }
+
       const reader = new FileReader();
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
-        const ext = getFileExtension(file.name || file.type, '.jpg');
-        const standardizedName = buildStandardFileName('action-image', ext, 4, getStudyCode());
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 4,
+          itemSlug: 'Action_photo',
+          ext
+        });
         rec.actionImage = {
           name: standardizedName,
           originalName: file.name,
@@ -2563,9 +2576,7 @@
       }
     }
 
-    /*
-      Video Record & Upload
-    */
+    /* -------------------- Video Record & Upload -------------------- */
     async function acquireCameraForRecording() {
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
         return null;
@@ -2596,9 +2607,10 @@
 
       stopCameraStream();
       const stream = await acquireCameraForRecording();
+
       if (!stream || typeof MediaRecorder === 'undefined') {
         showStatusBanner(
-          'Live camera recording is unavailable in this view. Tap "Choose a Video to Upload" to record with your device camera app or pick a saved video.',
+          'Live camera recording is blocked in this Google Apps Script view. Tap "Choose a Video to Upload" to record with your device camera app or pick a saved video.',
           'notice'
         );
         if (recordBtn) recordBtn.disabled = false;
@@ -2609,6 +2621,7 @@
       try {
         appState.cameraStream = stream;
         appState.recordedChunks = [];
+
         if (liveVideo) {
           liveVideo.srcObject = stream;
           try {
@@ -2619,9 +2632,10 @@
         }
         if (liveBox) liveBox.classList.remove('hidden');
 
-        const options = MediaRecorder.isTypeSupported('video/webm; codecs=vp8,opus')
-          ? { mimeType: 'video/webm; codecs=vp8,opus' }
+        const options = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+          ? { mimeType: 'video/webm;codecs=vp8,opus' }
           : undefined;
+
         const recorder = options ? new MediaRecorder(stream, options) : new MediaRecorder(stream);
         appState.mediaRecorder = recorder;
 
@@ -2635,8 +2649,15 @@
           const mimeType = recorder.mimeType || 'video/webm';
           const blob = new Blob(appState.recordedChunks, { type: mimeType });
           const objectUrl = URL.createObjectURL(blob);
-          const ext = getFileExtension(mimeType, '.webm');
-          const fileName = buildStandardFileName('show-and-tell', ext, appState.activePrompt, getStudyCode());
+          const ext = extractExtension(mimeType, '.webm');
+          const fileName = buildStandardFileName({
+            dateStr: getAutomaticDateYYYYMMDD(),
+            studyCode: getStudyCode(),
+            promptNum: appState.activePrompt,
+            itemSlug: 'ShowAndTell',
+            ext
+          });
+
           const rec = ensureCurrentRecord();
           rec.video = {
             name: fileName,
@@ -2645,6 +2666,7 @@
             sizeBytes: blob.size,
             sourceType: 'Recorded Video Clip'
           };
+
           renderVideoUI(rec.video);
           stopCameraStream();
           showStatusBanner(`Video saved! (${fileName})`, 'saved');
@@ -2653,7 +2675,7 @@
         recorder.start();
         if (recordBtn) recordBtn.disabled = true;
         if (stopBtn) stopBtn.disabled = false;
-        if (indicator) indicator.textContent = '● Recording Now...';
+        if (indicator) indicator.textContent = '\u25CF Recording Now...';
         showStatusBanner('Recording video! Tap "Stop Recording" when finished.', 'info');
       } catch (err) {
         stopCameraStream();
@@ -2703,17 +2725,26 @@
     function handleVideoFileUpload(event) {
       const file = event.target.files?.[0];
       if (!file) return;
+
       const validExtensions = ['.mp4', '.webm', '.mov'];
       const lowerName = file.name.toLowerCase();
       const hasValidExt = validExtensions.some((ext) => lowerName.endsWith(ext));
       const hasValidMime = file.type.startsWith('video/');
+
       if (!hasValidExt && !hasValidMime) {
         showStatusBanner('Please pick an .mp4, .webm, or .mov video file!', 'notice');
         return;
       }
+
       const objectUrl = URL.createObjectURL(file);
-      const ext = getFileExtension(file.name || file.type, '.mp4');
-      const standardizedName = buildStandardFileName('show-and-tell', ext, appState.activePrompt, getStudyCode());
+      const ext = extractExtension(file.name || file.type, '.mp4');
+      const standardizedName = buildStandardFileName({
+        dateStr: getAutomaticDateYYYYMMDD(),
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: 'ShowAndTell',
+        ext
+      });
       const rec = ensureCurrentRecord();
       rec.video = {
         name: standardizedName,
@@ -2723,6 +2754,7 @@
         sizeBytes: file.size,
         sourceType: 'Uploaded Video File'
       };
+
       renderVideoUI(rec.video);
       showStatusBanner(`Added video clip: ${standardizedName}`, 'saved');
     }
@@ -2732,9 +2764,16 @@
       if (!rec.video || !rec.video.objectUrl) return;
       const link = document.createElement('a');
       link.href = rec.video.objectUrl;
-      link.download = rec.video.name || buildStandardFileName('show-and-tell', '.webm', appState.activePrompt, getStudyCode());
+      const ext = extractExtension(rec.video.name || rec.video.mimeType, '.webm');
+      link.download = rec.video.name || buildStandardFileName({
+        dateStr: getAutomaticDateYYYYMMDD(),
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: 'ShowAndTell',
+        ext
+      });
       link.click();
-      showStatusBanner(`Downloading video clip: ${rec.video.name}`, 'saved');
+      showStatusBanner(`Downloading video clip: ${link.download}`, 'saved');
     }
 
     function clearAttachedVideo() {
@@ -2756,7 +2795,7 @@
         player.src = videoObj.objectUrl;
         player.classList.remove('hidden');
         emptyEl.classList.add('hidden');
-        badgeEl.textContent = `✓ Video Saved: ${videoObj.name}`;
+        badgeEl.textContent = `\u2713 Video Saved: ${videoObj.name}`;
         badgeEl.className = 'text-xs font-bold px-3.5 py-1.5 rounded-full bg-tcGreenSoft text-tcGreen border border-tcGreen self-start';
         const mbSize = videoObj.sizeBytes ? `${(videoObj.sizeBytes / (1024 * 1024)).toFixed(2)} MB` : 'Ready';
         infoEl.textContent = `${videoObj.sourceType}: ${videoObj.name} (${mbSize})`;
@@ -2769,14 +2808,12 @@
         emptyEl.classList.remove('hidden');
         badgeEl.textContent = 'No Video Yet';
         badgeEl.className = 'text-xs font-bold px-3.5 py-1.5 rounded-full bg-tcBg text-tcMuted border border-tcBorder self-start';
-        infoEl.textContent = 'Tap Record Video to start, Stop Recording to save, or Choose a Video to Upload.';
+        infoEl.textContent = 'Tap Start Camera to record, or pick an .mp4, .webm, or .mov video file.';
         dlBtn.disabled = true;
       }
     }
 
-    /*
-      Load Record Into UI
-    */
+    /* -------------------- Load Record Into UI -------------------- */
     function loadCurrentRecordToUI() {
       stopActiveDictation();
       const rec = ensureCurrentRecord();
@@ -2818,9 +2855,7 @@
       });
     }
 
-    /*
-      Reset Modal
-    */
+    /* -------------------- Reset & Clear All Modals -------------------- */
     function openResetModal() {
       document.getElementById('reset-modal').classList.remove('hidden');
     }
@@ -2839,6 +2874,7 @@
     }
 
     function handlePrintOrSavePdf() {
+      refreshSummaryDateDisplay();
       markSavedOrExportedReady();
       window.print();
     }
@@ -2862,15 +2898,18 @@
       stopActiveDictation();
       appState.records = {};
       appState.hasSavedOrExported = false;
+
       const clearBtn = document.getElementById('btn-clear-all-saved');
       if (clearBtn) {
         clearBtn.disabled = true;
         clearBtn.title = 'Available after saving to Google Drive or choosing Print / Save as PDF';
       }
+
       ['p1-home-photo-input', 'p1-community-photo-input', 'p1-club-photo-input', 'p3-photo-input', 'p4-action-image-input', 'video-file-input'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
+
       closeClearAllModal();
       loadCurrentRecordToUI();
       if (appState.activeView === 'summary') {
@@ -2899,17 +2938,18 @@
       showStatusBanner('Started fresh on this activity!', 'info');
     }
 
-    /*
-      Export / Summary Sheet
-    */
+    /* -------------------- Export / Summary Sheet -------------------- */
     function renderSummarySheet() {
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select').value;
       const facilitator = getFacilitatorName();
       const week = document.getElementById('week-select').value;
 
+      const dateEl = document.getElementById('summary-submission-date');
+      if (dateEl) dateEl.textContent = submissionDate;
       document.getElementById('summary-prompt-title').textContent = meta.title;
       document.getElementById('summary-study-code').textContent = studyCode;
       document.getElementById('summary-site').textContent = site;
@@ -2918,6 +2958,7 @@
 
       const responsesList = document.getElementById('summary-responses-list');
       responsesList.innerHTML = '';
+
       meta.fields.forEach((f) => {
         const val = (rec.fields[f.id] || '').trim();
         const item = document.createElement('div');
@@ -2929,18 +2970,22 @@
         responsesList.appendChild(item);
       });
 
-      if (appState.activePrompt === 2 && rec.feelings && rec.feelings.length > 0) {
+      if (appState.activePrompt === 2) {
         const feelingsBox = document.createElement('div');
         feelingsBox.className = 'rounded-xl bg-tcCream border border-tcGold p-3.5';
+        const chosenText = rec.feelings && rec.feelings.length > 0
+          ? rec.feelings.join(', ')
+          : 'None selected yet';
         feelingsBox.innerHTML = `
           <p class="font-bold text-tcNavy text-sm">Feeling Words Selected</p>
-          <p class="mt-1 text-tcNavy font-semibold">${escapeHtml(rec.feelings.join(', '))}</p>
+          <p class="mt-1 text-tcNavy font-semibold">${escapeHtml(chosenText)}</p>
         `;
         responsesList.appendChild(feelingsBox);
       }
 
       const drawingsGrid = document.getElementById('summary-drawings-grid');
       drawingsGrid.innerHTML = '';
+
       if (meta.canvasKeys.length === 0) {
         drawingsGrid.innerHTML = '<p class="text-sm text-tcMuted col-span-full">This activity uses a build picture instead of a drawing box.</p>';
       } else {
@@ -2973,6 +3018,7 @@
 
       const mediaBox = document.getElementById('summary-media-status');
       let imageSummaryHtml = '';
+
       if (appState.activePrompt === 4) {
         imageSummaryHtml = rec.actionImage && rec.actionImage.dataUrl
           ? `
@@ -2991,7 +3037,7 @@
 
       const videoSummaryHtml = rec.video
         ? `
-          <p class="font-bold text-tcGreen">✓ Video Clip Saved</p>
+          <p class="font-bold text-tcGreen">&#10003; Video Clip Saved</p>
           <p class="text-tcNavy mt-1"><strong>File:</strong> ${escapeHtml(rec.video.name)}</p>
           <p class="text-tcMuted text-xs mt-0.5"><strong>How Added:</strong> ${escapeHtml(rec.video.sourceType)}</p>
         `
@@ -3003,80 +3049,32 @@
       `;
     }
 
-    function buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week) {
-      const localDate = getLocalDateStamp();
-      const lines = [
-        'TECH CLUB STUDIOS — DE-IDENTIFIED STORY SUMMARY',
-        '==============================================',
-        `Local Date: ${localDate}`,
-        `Secret Code: ${studyCode}`,
-        `School Site: ${site}`,
-        `Facilitator: ${facilitator}`,
-        `Program Week: ${week}`,
-        `Activity: A${appState.activePrompt} — ${meta.title}`,
-        '',
-        'MY WORDS & MIC NOTES',
-        '--------------------'
-      ];
-
-      meta.fields.forEach((f) => {
-        const val = (rec.fields[f.id] || '').trim() || '[Nothing written here yet]';
-        lines.push(f.label);
-        lines.push(val);
-        lines.push('');
-      });
-
-      if (appState.activePrompt === 2) {
-        const feelings = rec.feelings && rec.feelings.length ? rec.feelings.join(', ') : '[None selected yet]';
-        lines.push(`Feeling Words Selected: ${feelings}`);
-        lines.push('');
-      }
-
-      lines.push('MY DRAWINGS, IMAGES & VIDEO CLIP');
-      lines.push('--------------------------------');
-      meta.canvasKeys.forEach((cMeta) => {
-        const hasDrawing = Boolean(rec.drawings[cMeta.key]);
-        lines.push(`Drawing (${cMeta.label}): ${hasDrawing ? 'Drawn in studio' : 'Blank'}`);
-        if (appState.activePrompt === 1) {
-          const p1Photo = rec.p1Photos ? rec.p1Photos[cMeta.key] : null;
-          lines.push(`Uploaded Picture (${cMeta.label}): ${p1Photo ? p1Photo.name : 'Not added'}`);
-        }
-      });
-
-      if (appState.activePrompt === 3) {
-        lines.push(`Build Picture: ${rec.buildPhoto ? rec.buildPhoto.name : 'Not added'}`);
-      }
-      if (appState.activePrompt === 4) {
-        lines.push(`Action Image: ${rec.actionImage ? rec.actionImage.name : 'Not added'}`);
-      }
-      lines.push(`Video Clip: ${rec.video ? `${rec.video.name} (${rec.video.sourceType})` : 'Not added'}`);
-
-      return lines.join('\n');
-    }
-
     function exportSummaryTextFile() {
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select').value;
       const facilitator = getFacilitatorName();
       const week = document.getElementById('week-select').value;
 
-      const content = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week);
-      const fileName = buildStandardFileName('story-summary', '.txt', appState.activePrompt, studyCode);
+      const content = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate);
       const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.download = fileName;
-      link.href = url;
+      link.download = buildStandardFileName({
+        dateStr: submissionDate,
+        studyCode,
+        promptNum: appState.activePrompt,
+        itemSlug: 'Summary',
+        ext: '.txt'
+      });
       link.click();
       URL.revokeObjectURL(url);
-      showStatusBanner(`Saved your Story Sheet (${fileName})!`, 'saved');
+      showStatusBanner(`Saved your Story Sheet (${link.download})!`, 'saved');
     }
 
-    /*
-      Google Apps Script / Drive Save Flow
-    */
+    /* -------------------- Google Apps Script / Drive Save Flow -------------------- */
     function getEffectiveAppsScriptUrl() {
       return (DEFAULT_APPS_SCRIPT_WEB_APP_URL || appState.appsScriptUrl || '').trim();
     }
@@ -3139,6 +3137,55 @@
       }
     }
 
+    function buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate = getAutomaticDateYYYYMMDD()) {
+      const lines = [
+        'TECH CLUB STUDIOS — DE-IDENTIFIED STORY SUMMARY',
+        '==================================================',
+        `Submission Date: ${submissionDate}`,
+        `Secret Code: ${studyCode}`,
+        `School Site: ${site}`,
+        `Facilitator: ${facilitator}`,
+        `Program Week: ${week}`,
+        `Activity: ${meta.title}`,
+        '',
+        'MY WORDS & MIC NOTES',
+        '--------------------'
+      ];
+
+      meta.fields.forEach((f) => {
+        const val = (rec.fields[f.id] || '').trim() || '[Nothing written here yet]';
+        lines.push(`${f.label}`);
+        lines.push(`  ${val}`);
+        lines.push('');
+      });
+
+      if (appState.activePrompt === 2) {
+        const feelings = rec.feelings && rec.feelings.length ? rec.feelings.join(', ') : '[None selected yet]';
+        lines.push(`Feeling Words Selected: ${feelings}`);
+        lines.push('');
+      }
+
+      lines.push('MY DRAWINGS, IMAGES & VIDEO CLIP');
+      lines.push('--------------------------------');
+      meta.canvasKeys.forEach((cMeta) => {
+        const hasDrawing = Boolean(rec.drawings[cMeta.key]);
+        lines.push(`Drawing (${cMeta.label}): ${hasDrawing ? 'Drawn in studio' : 'Blank'}`);
+        if (appState.activePrompt === 1) {
+          const p1Photo = rec.p1Photos ? rec.p1Photos[cMeta.key] : null;
+          lines.push(`Uploaded Picture (${cMeta.label}): ${p1Photo ? p1Photo.name : 'Not added'}`);
+        }
+      });
+      if (appState.activePrompt === 3) {
+        lines.push(`Build Picture: ${rec.buildPhoto ? rec.buildPhoto.name : 'Not added'}`);
+      }
+      if (appState.activePrompt === 4) {
+        lines.push(`Action Image: ${rec.actionImage ? rec.actionImage.name : 'Not added'}`);
+      }
+      lines.push(`Video Clip: ${rec.video ? `${rec.video.name} (${rec.video.sourceType})` : 'Not added'}`);
+
+      return lines.join('\n');
+    }
+
     function parseDataUrlParts(dataUrl, fallbackMime = 'application/octet-stream') {
       const str = String(dataUrl || '');
       const match = str.match(/^data:([^;]+);base64,(.+)$/);
@@ -3163,7 +3210,7 @@
       });
     }
 
-    async function collectSubmissionFiles(rec, meta, studyCode) {
+    async function collectSubmissionFiles(rec, meta, studyCode, submissionDate = getAutomaticDateYYYYMMDD()) {
       const files = [];
       const promptNum = appState.activePrompt;
 
@@ -3173,9 +3220,15 @@
         const dataUrl = rec.drawings[cMeta.key] || (entry ? entry.canvas.toDataURL('image/png') : null);
         if (dataUrl) {
           const parts = parseDataUrlParts(dataUrl, 'image/png');
-          const fileName = buildStandardFileName(cMeta.itemSlug || cMeta.key, '.png', promptNum, studyCode);
+          const ext = extractExtension(parts.mimeType, '.png');
           files.push({
-            fileName,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum,
+              itemSlug: `${cMeta.key}_drawing`,
+              ext
+            }),
             mimeType: parts.mimeType,
             base64Data: parts.base64Data
           });
@@ -3185,10 +3238,15 @@
         if (promptNum === 1 && rec.p1Photos && rec.p1Photos[cMeta.key] && rec.p1Photos[cMeta.key].dataUrl) {
           const p1Obj = rec.p1Photos[cMeta.key];
           const p1Parts = parseDataUrlParts(p1Obj.dataUrl, 'image/jpeg');
-          const ext = getFileExtension(p1Obj.originalName || p1Obj.name || p1Parts.mimeType, '.jpg');
-          const fileName = buildStandardFileName(cMeta.photoSlug || `${cMeta.key}-photo`, ext, 1, studyCode);
+          const ext = extractExtension(p1Obj.name || p1Obj.originalName || p1Parts.mimeType, '.jpg');
           files.push({
-            fileName,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum: 1,
+              itemSlug: `${cMeta.key}_photo`,
+              ext
+            }),
             mimeType: p1Parts.mimeType,
             base64Data: p1Parts.base64Data
           });
@@ -3198,10 +3256,15 @@
       // 2. Activity 3 build photo
       if (rec.buildPhoto && rec.buildPhoto.dataUrl) {
         const buildParts = parseDataUrlParts(rec.buildPhoto.dataUrl, 'image/jpeg');
-        const ext = getFileExtension(rec.buildPhoto.originalName || rec.buildPhoto.name || buildParts.mimeType, '.jpg');
-        const fileName = buildStandardFileName('build-photo', ext, 3, studyCode);
+        const ext = extractExtension(rec.buildPhoto.name || rec.buildPhoto.originalName || buildParts.mimeType, '.jpg');
         files.push({
-          fileName,
+          fileName: buildStandardFileName({
+            dateStr: submissionDate,
+            studyCode,
+            promptNum: 3,
+            itemSlug: 'Build_photo',
+            ext
+          }),
           mimeType: buildParts.mimeType,
           base64Data: buildParts.base64Data
         });
@@ -3210,10 +3273,15 @@
       // 3. Activity 4 action image
       if (rec.actionImage && rec.actionImage.dataUrl) {
         const actionParts = parseDataUrlParts(rec.actionImage.dataUrl, 'image/jpeg');
-        const ext = getFileExtension(rec.actionImage.originalName || rec.actionImage.name || actionParts.mimeType, '.jpg');
-        const fileName = buildStandardFileName('action-image', ext, 4, studyCode);
+        const ext = extractExtension(rec.actionImage.name || rec.actionImage.originalName || actionParts.mimeType, '.jpg');
         files.push({
-          fileName,
+          fileName: buildStandardFileName({
+            dateStr: submissionDate,
+            studyCode,
+            promptNum: 4,
+            itemSlug: 'Action_photo',
+            ext
+          }),
           mimeType: actionParts.mimeType,
           base64Data: actionParts.base64Data
         });
@@ -3226,10 +3294,15 @@
           const videoBlob = await resp.blob();
           const videoDataUrl = await blobToDataUrl(videoBlob);
           const videoParts = parseDataUrlParts(videoDataUrl, rec.video.mimeType || 'video/webm');
-          const ext = getFileExtension(rec.video.originalName || rec.video.name || videoParts.mimeType, '.webm');
-          const fileName = buildStandardFileName('show-and-tell', ext, promptNum, studyCode);
+          const ext = extractExtension(rec.video.name || rec.video.originalName || videoParts.mimeType, '.webm');
           files.push({
-            fileName,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum,
+              itemSlug: 'ShowAndTell',
+              ext
+            }),
             mimeType: videoParts.mimeType,
             base64Data: videoParts.base64Data
           });
@@ -3243,6 +3316,7 @@
 
     async function saveToGoogleDrive() {
       if (appState.isSavingToDrive) return;
+
       const usingAppsScriptRun = hasGoogleScriptRun();
       const webAppUrl = getEffectiveAppsScriptUrl();
 
@@ -3258,6 +3332,7 @@
 
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select')?.value || 'Site A';
       const facilitator = getFacilitatorName();
@@ -3272,17 +3347,22 @@
       showStatusBanner(`Saving ${studyCode} (${meta.title}) to Google Drive...`, 'info');
 
       try {
-        const summaryFileName = buildStandardFileName('story-summary', '.txt', appState.activePrompt, studyCode);
-        const summaryText = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week);
-        const files = await collectSubmissionFiles(rec, meta, studyCode);
+        const summaryText = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate);
+        const summaryFileName = buildStandardFileName({
+          dateStr: submissionDate,
+          studyCode,
+          promptNum: appState.activePrompt,
+          itemSlug: 'Summary',
+          ext: '.txt'
+        });
+        const files = await collectSubmissionFiles(rec, meta, studyCode, submissionDate);
 
         const payload = {
+          submissionDate,
           studyCode,
           site,
           week,
           facilitator,
-          activityNum: appState.activePrompt,
-          activitySlug: meta.slug,
           activityTitle: meta.title,
           summaryFileName,
           summaryText,
@@ -3296,6 +3376,7 @@
               .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))))
               .saveSubmission(payload);
           });
+
           const count = result && Array.isArray(result.files) ? result.files.length : files.length + 1;
           markSavedOrExportedReady();
           showStatusBanner(`Saved to Google Drive (${count} file${count === 1 ? '' : 's'})! You can now click "Clear All Entries" if ready.`, 'saved');
@@ -3303,17 +3384,20 @@
           const response = await fetch(webAppUrl, {
             method: 'POST',
             headers: {
-              'Content-Type': 'text/plain; charset=utf-8'
+              'Content-Type': 'text/plain;charset=utf-8'
             },
             body: JSON.stringify(payload)
           });
+
           if (!response.ok) {
             throw new Error(`Server responded with status ${response.status}.`);
           }
+
           const data = await response.json();
           if (data && data.ok === false) {
             throw new Error(data.error || 'Apps Script reported a save error.');
           }
+
           const savedCount = data && data.result && Array.isArray(data.result.files)
             ? data.result.files.length
             : files.length + 1;
@@ -3329,7 +3413,7 @@
         appState.isSavingToDrive = false;
         if (saveBtn) {
           saveBtn.disabled = false;
-          saveBtn.textContent = '☁ Save to Google Drive';
+          saveBtn.textContent = '\u2601 Save to Google Drive';
         }
       }
     }
@@ -3337,7 +3421,6 @@
     window.saveToGoogleDrive = saveToGoogleDrive;
     window.handleAppsScriptUrlChange = handleAppsScriptUrlChange;
     window.clearAppsScriptUrl = clearAppsScriptUrl;
-    window.exportSummaryTextFile = exportSummaryTextFile;
 
     function escapeHtml(str) {
       return String(str)
@@ -3349,6 +3432,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      refreshSummaryDateDisplay();
       initAppsScriptConfig();
       initCanvases();
       setP1CanvasLayout('grid');
