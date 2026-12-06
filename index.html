@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
+    // Configure Tailwind theme tokens for Tech Club Studios brand palette and display/body typography
     tailwind.config = {
       theme: {
         extend: {
@@ -32,6 +33,7 @@
     };
   </script>
   <style>
+    /* Base page styling and typography */
     body {
       font-family: 'Inter', sans-serif;
       background-color: #FAF8F4;
@@ -42,6 +44,7 @@
       font-family: 'Fredoka', 'Inter', sans-serif;
     }
 
+    /* Touch-safe drawing canvas styles */
     .drawing-canvas {
       touch-action: none;
       display: block;
@@ -54,12 +57,14 @@
       cursor: cell;
     }
 
+    /* Vertical drag handle for resizing drawing boxes */
     .canvas-resize-handle {
       touch-action: none;
       user-select: none;
       cursor: ns-resize;
     }
 
+    /* Active speech-to-text microphone visual feedback */
     .dictation-listening {
       animation: pulseGlow 1.3s infinite ease-in-out;
     }
@@ -73,6 +78,7 @@
       }
     }
 
+    /* Print / Save as PDF layout rules */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -1185,6 +1191,7 @@
             <h3 id="summary-prompt-title" class="text-2xl font-bold text-tcNavy">My STEM Map</h3>
           </div>
           <div class="text-xs sm:text-sm bg-tcCream text-tcNavy border border-tcGold rounded-xl px-4 py-2.5 space-y-0.5 font-medium">
+            <p><strong>Date:</strong> <span id="summary-submission-date"></span></p>
             <p><strong>Secret Code:</strong> <span id="summary-study-code">P01</span></p>
             <p><strong>School Site:</strong> <span id="summary-site">Site A</span></p>
             <p><strong>Facilitator:</strong> <span id="summary-facilitator">Facilitator A</span></p>
@@ -1327,7 +1334,7 @@
 
   <script>
     const APPS_SCRIPT_STORAGE_KEY = 'tcs_apps_script_web_app_url_v1';
-    // Optional: paste your published Google Apps Script /exec URL here so users never have to type it manually.
+    // Configured Google Apps Script /exec endpoint for saving submissions to Google Drive
     const DEFAULT_APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/a/macros/blackboysintech.org/s/AKfycbyYLm8qyNHelZBDSpcY83Ag4zfeT5QxfTnfbUNH8qi0cSGhs1JXcppC3a7ji5ktQ_W4MA/exec';
 
     const appState = {
@@ -1358,6 +1365,7 @@
     const PROMPT_META = {
       1: {
         title: 'My STEM Map',
+        slug: 'A1-STEMMap',
         hasCanvas: true,
         canvasKeys: [
           { key: 'p1-home', label: '1. At Home or With My Family' },
@@ -1376,6 +1384,7 @@
       },
       2: {
         title: 'My Engineering Log',
+        slug: 'A2-EngLog',
         hasCanvas: true,
         canvasKeys: [
           { key: 'p2-sketch', label: 'Design Sketch' }
@@ -1386,6 +1395,7 @@
       },
       3: {
         title: 'My Story Card',
+        slug: 'A3-StoryCard',
         hasCanvas: false,
         canvasKeys: [],
         fields: [
@@ -1399,6 +1409,7 @@
       },
       4: {
         title: 'My Tech Showcase',
+        slug: 'A4-Showcase',
         hasCanvas: true,
         canvasKeys: [
           { key: 'p4-favorite-project', label: 'My Favorite Project' }
@@ -1413,6 +1424,84 @@
       }
     };
 
+    /* -------------------- Automatic Date & Standardized Filenames -------------------- */
+
+    /**
+     * Formats a Date object as local YYYY-MM-DD so dates match the student's device day.
+     */
+    function getAutomaticDateYYYYMMDD(dateObj = new Date()) {
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const day = String(dateObj.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    /**
+     * Sanitizes a participant/secret code token while keeping a safe fallback.
+     */
+    function sanitizeCodeToken(code) {
+      const cleaned = String(code || 'P01').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      return cleaned || 'P01';
+    }
+
+    /**
+     * Returns the standardized activity slug for the given activity number (1..4).
+     */
+    function getActivitySlug(promptNum = appState.activePrompt) {
+      const meta = PROMPT_META[Number(promptNum)] || PROMPT_META[1];
+      return meta.slug || `A${promptNum}-Activity`;
+    }
+
+    /**
+     * Extracts a lowercase file extension from a filename or MIME type.
+     */
+    function extractExtension(fileNameOrMime = '', fallbackExt = '.png') {
+      const nameStr = String(fileNameOrMime || '').trim();
+      const dotMatch = nameStr.match(/\.([a-zA-Z0-9]{2,5})$/);
+      if (dotMatch) {
+        return `.${dotMatch[1].toLowerCase()}`;
+      }
+      const mimeLower = nameStr.toLowerCase();
+      if (mimeLower.includes('jpeg') || mimeLower.includes('jpg')) return '.jpg';
+      if (mimeLower.includes('png')) return '.png';
+      if (mimeLower.includes('webp')) return '.webp';
+      if (mimeLower.includes('gif')) return '.gif';
+      if (mimeLower.includes('mp4')) return '.mp4';
+      if (mimeLower.includes('quicktime') || mimeLower.includes('mov')) return '.mov';
+      if (mimeLower.includes('webm')) return '.webm';
+      return fallbackExt.startsWith('.') ? fallbackExt.toLowerCase() : `.${fallbackExt.toLowerCase()}`;
+    }
+
+    /**
+     * Builds a standardized filename in the format:
+     * YYYY-MM-DD_<SecretCode>_A<ActivityNum>-<ActivitySlug>_<ItemSlug>.<ext>
+     */
+    function buildStandardFileName({
+      dateStr = getAutomaticDateYYYYMMDD(),
+      studyCode = getStudyCode(),
+      promptNum = appState.activePrompt,
+      itemSlug = 'Summary',
+      ext = '.txt'
+    }) {
+      const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr : getAutomaticDateYYYYMMDD();
+      const safeCode = sanitizeCodeToken(studyCode);
+      const activityTag = getActivitySlug(promptNum);
+      const safeItem = String(itemSlug || 'Item').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'Item';
+      const normalizedExt = ext.startsWith('.') ? ext.toLowerCase() : `.${String(ext || 'txt').toLowerCase()}`;
+      return `${safeDate}_${safeCode}_${activityTag}_${safeItem}${normalizedExt}`;
+    }
+
+    /**
+     * Updates the summary sheet date badge with the current automatic YYYY-MM-DD date.
+     */
+    function refreshSummaryDateDisplay() {
+      const dateEl = document.getElementById('summary-submission-date');
+      if (dateEl) {
+        dateEl.textContent = getAutomaticDateYYYYMMDD();
+      }
+    }
+
+    /* -------------------- Status Banner -------------------- */
     function showStatusBanner(message, tone = 'info') {
       const banner = document.getElementById('status-banner');
       const inner = document.getElementById('status-banner-inner');
@@ -1440,6 +1529,7 @@
       if (banner) banner.classList.add('hidden');
     }
 
+    /* -------------------- Session & Activity Navigation -------------------- */
     function getStudyCode() {
       const selectEl = document.getElementById('study-code-select');
       const customEl = document.getElementById('study-code-custom');
@@ -1602,6 +1692,7 @@
         studioView.classList.add('hidden');
         if (setupSection) setupSection.classList.add('hidden');
         summaryView.classList.remove('hidden');
+        refreshSummaryDateDisplay();
         const effectiveUrl = getEffectiveAppsScriptUrl();
         const urlInputEl = document.getElementById('apps-script-url-input');
         if (urlInputEl) {
@@ -2148,12 +2239,18 @@
       const entry = canvasRegistry[appState.activeCanvasKey];
       if (!entry) return;
       const link = document.createElement('a');
-      const safeCode = getStudyCode().replace(/[^a-zA-Z0-9_-]/g, '');
-      const weekShort = document.getElementById('week-select').value.replace(/\s+/g, '');
-      link.download = `${safeCode}_${weekShort}_${entry.key}.png`;
+      const dateStr = getAutomaticDateYYYYMMDD();
+      const fileName = buildStandardFileName({
+        dateStr,
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: `${entry.key}_drawing`,
+        ext: '.png'
+      });
+      link.download = fileName;
       link.href = entry.canvas.toDataURL('image/png');
       link.click();
-      showStatusBanner(`Saved PNG for ${entry.label}!`, 'saved');
+      showStatusBanner(`Saved PNG (${fileName}) for ${entry.label}!`, 'saved');
     }
 
     /* -------------------- Speech-to-Text (Web Speech API) -------------------- */
@@ -2313,12 +2410,21 @@
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 1,
+          itemSlug: `${key}_photo`,
+          ext
+        });
         rec.p1Photos[key] = {
-          name: file.name,
+          name: standardizedName,
+          originalName: file.name,
           dataUrl
         };
         renderP1PhotoUI(key, rec.p1Photos[key]);
-        showStatusBanner(`Added picture for ${P1_PHOTO_LABELS[key] || key}: ${file.name}`, 'saved');
+        showStatusBanner(`Added picture for ${P1_PHOTO_LABELS[key] || key}: ${standardizedName}`, 'saved');
       };
       reader.readAsDataURL(file);
     }
@@ -2374,12 +2480,21 @@
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 3,
+          itemSlug: 'Build_photo',
+          ext
+        });
         rec.buildPhoto = {
-          name: file.name,
+          name: standardizedName,
+          originalName: file.name,
           dataUrl
         };
         renderBuildPhotoUI(rec.buildPhoto);
-        showStatusBanner(`Added build picture: ${file.name}`, 'saved');
+        showStatusBanner(`Added build picture: ${standardizedName}`, 'saved');
       };
       reader.readAsDataURL(file);
     }
@@ -2420,12 +2535,21 @@
       reader.onload = (e) => {
         const dataUrl = e.target.result;
         const rec = ensureCurrentRecord();
+        const ext = extractExtension(file.name || file.type, '.jpg');
+        const standardizedName = buildStandardFileName({
+          dateStr: getAutomaticDateYYYYMMDD(),
+          studyCode: getStudyCode(),
+          promptNum: 4,
+          itemSlug: 'Action_photo',
+          ext
+        });
         rec.actionImage = {
-          name: file.name,
+          name: standardizedName,
+          originalName: file.name,
           dataUrl
         };
         renderActionImageUI(rec.actionImage);
-        showStatusBanner(`Added Action Image: ${file.name}`, 'saved');
+        showStatusBanner(`Added Action Image: ${standardizedName}`, 'saved');
       };
       reader.readAsDataURL(file);
     }
@@ -2525,9 +2649,14 @@
           const mimeType = recorder.mimeType || 'video/webm';
           const blob = new Blob(appState.recordedChunks, { type: mimeType });
           const objectUrl = URL.createObjectURL(blob);
-          const safeCode = getStudyCode().replace(/[^a-zA-Z0-9_-]/g, '');
-          const weekShort = (document.getElementById('week-select')?.value || 'Week1').replace(/\s+/g, '');
-          const fileName = `${safeCode}_${weekShort}_ShowAndTell.webm`;
+          const ext = extractExtension(mimeType, '.webm');
+          const fileName = buildStandardFileName({
+            dateStr: getAutomaticDateYYYYMMDD(),
+            studyCode: getStudyCode(),
+            promptNum: appState.activePrompt,
+            itemSlug: 'ShowAndTell',
+            ext
+          });
 
           const rec = ensureCurrentRecord();
           rec.video = {
@@ -2608,9 +2737,18 @@
       }
 
       const objectUrl = URL.createObjectURL(file);
+      const ext = extractExtension(file.name || file.type, '.mp4');
+      const standardizedName = buildStandardFileName({
+        dateStr: getAutomaticDateYYYYMMDD(),
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: 'ShowAndTell',
+        ext
+      });
       const rec = ensureCurrentRecord();
       rec.video = {
-        name: file.name,
+        name: standardizedName,
+        originalName: file.name,
         mimeType: file.type || 'video/mp4',
         objectUrl,
         sizeBytes: file.size,
@@ -2618,7 +2756,7 @@
       };
 
       renderVideoUI(rec.video);
-      showStatusBanner(`Added video clip: ${file.name}`, 'saved');
+      showStatusBanner(`Added video clip: ${standardizedName}`, 'saved');
     }
 
     function downloadAttachedVideo() {
@@ -2626,9 +2764,16 @@
       if (!rec.video || !rec.video.objectUrl) return;
       const link = document.createElement('a');
       link.href = rec.video.objectUrl;
-      link.download = rec.video.name || 'TechClub_ShowAndTell.webm';
+      const ext = extractExtension(rec.video.name || rec.video.mimeType, '.webm');
+      link.download = rec.video.name || buildStandardFileName({
+        dateStr: getAutomaticDateYYYYMMDD(),
+        studyCode: getStudyCode(),
+        promptNum: appState.activePrompt,
+        itemSlug: 'ShowAndTell',
+        ext
+      });
       link.click();
-      showStatusBanner(`Downloading video clip: ${rec.video.name}`, 'saved');
+      showStatusBanner(`Downloading video clip: ${link.download}`, 'saved');
     }
 
     function clearAttachedVideo() {
@@ -2710,7 +2855,7 @@
       });
     }
 
-    /* -------------------- Reset Modal -------------------- */
+    /* -------------------- Reset & Clear All Modals -------------------- */
     function openResetModal() {
       document.getElementById('reset-modal').classList.remove('hidden');
     }
@@ -2729,6 +2874,7 @@
     }
 
     function handlePrintOrSavePdf() {
+      refreshSummaryDateDisplay();
       markSavedOrExportedReady();
       window.print();
     }
@@ -2796,11 +2942,14 @@
     function renderSummarySheet() {
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select').value;
       const facilitator = getFacilitatorName();
       const week = document.getElementById('week-select').value;
 
+      const dateEl = document.getElementById('summary-submission-date');
+      if (dateEl) dateEl.textContent = submissionDate;
       document.getElementById('summary-prompt-title').textContent = meta.title;
       document.getElementById('summary-study-code').textContent = studyCode;
       document.getElementById('summary-site').textContent = site;
@@ -2903,64 +3052,26 @@
     function exportSummaryTextFile() {
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select').value;
       const facilitator = getFacilitatorName();
       const week = document.getElementById('week-select').value;
 
-      const lines = [
-        'TECH CLUB STUDIOS — DE-IDENTIFIED STORY SUMMARY',
-        '==================================================',
-        `Secret Code: ${studyCode}`,
-        `School Site: ${site}`,
-        `Facilitator: ${facilitator}`,
-        `Program Week: ${week}`,
-        `Activity: ${meta.title}`,
-        '',
-        'MY WORDS & MIC NOTES',
-        '--------------------'
-      ];
-
-      meta.fields.forEach((f) => {
-        const val = (rec.fields[f.id] || '').trim() || '[Nothing written here yet]';
-        lines.push(`${f.label}`);
-        lines.push(`  ${val}`);
-        lines.push('');
-      });
-
-      if (appState.activePrompt === 2) {
-        const feelings = rec.feelings && rec.feelings.length ? rec.feelings.join(', ') : '[None selected yet]';
-        lines.push(`Feeling Words Selected: ${feelings}`);
-        lines.push('');
-      }
-
-      lines.push('MY DRAWINGS, IMAGES & VIDEO CLIP');
-      lines.push('--------------------------------');
-      meta.canvasKeys.forEach((cMeta) => {
-        const hasDrawing = Boolean(rec.drawings[cMeta.key]);
-        lines.push(`Drawing (${cMeta.label}): ${hasDrawing ? 'Drawn in studio' : 'Blank'}`);
-        if (appState.activePrompt === 1) {
-          const p1Photo = rec.p1Photos ? rec.p1Photos[cMeta.key] : null;
-          lines.push(`Uploaded Picture (${cMeta.label}): ${p1Photo ? p1Photo.name : 'Not added'}`);
-        }
-      });
-      if (appState.activePrompt === 3) {
-        lines.push(`Build Picture: ${rec.buildPhoto ? rec.buildPhoto.name : 'Not added'}`);
-      }
-      if (appState.activePrompt === 4) {
-        lines.push(`Action Image: ${rec.actionImage ? rec.actionImage.name : 'Not added'}`);
-      }
-      lines.push(`Video Clip: ${rec.video ? `${rec.video.name} (${rec.video.sourceType})` : 'Not added'}`);
-
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const content = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate);
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      const safeCode = studyCode.replace(/[^a-zA-Z0-9_-]/g, '');
-      const weekShort = week.replace(/\s+/g, '');
-      link.download = `${safeCode}_${weekShort}_Activity${appState.activePrompt}_StorySummary.txt`;
+      link.download = buildStandardFileName({
+        dateStr: submissionDate,
+        studyCode,
+        promptNum: appState.activePrompt,
+        itemSlug: 'Summary',
+        ext: '.txt'
+      });
       link.click();
       URL.revokeObjectURL(url);
-      showStatusBanner('Saved your Story Sheet (.txt)!', 'saved');
+      showStatusBanner(`Saved your Story Sheet (${link.download})!`, 'saved');
     }
 
     /* -------------------- Google Apps Script / Drive Save Flow -------------------- */
@@ -3026,10 +3137,11 @@
       }
     }
 
-    function buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week) {
+    function buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate = getAutomaticDateYYYYMMDD()) {
       const lines = [
         'TECH CLUB STUDIOS — DE-IDENTIFIED STORY SUMMARY',
         '==================================================',
+        `Submission Date: ${submissionDate}`,
         `Secret Code: ${studyCode}`,
         `School Site: ${site}`,
         `Facilitator: ${facilitator}`,
@@ -3098,8 +3210,9 @@
       });
     }
 
-    async function collectSubmissionFiles(rec, meta, safeCode, weekShort) {
+    async function collectSubmissionFiles(rec, meta, studyCode, submissionDate = getAutomaticDateYYYYMMDD()) {
       const files = [];
+      const promptNum = appState.activePrompt;
 
       // 1. Drawings from active activity canvases
       meta.canvasKeys.forEach((cMeta) => {
@@ -3107,19 +3220,33 @@
         const dataUrl = rec.drawings[cMeta.key] || (entry ? entry.canvas.toDataURL('image/png') : null);
         if (dataUrl) {
           const parts = parseDataUrlParts(dataUrl, 'image/png');
+          const ext = extractExtension(parts.mimeType, '.png');
           files.push({
-            fileName: `${safeCode}_${weekShort}_${cMeta.key}_drawing.png`,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum,
+              itemSlug: `${cMeta.key}_drawing`,
+              ext
+            }),
             mimeType: parts.mimeType,
             base64Data: parts.base64Data
           });
         }
 
         // Part 1 uploaded pictures per canvas slot
-        if (appState.activePrompt === 1 && rec.p1Photos && rec.p1Photos[cMeta.key] && rec.p1Photos[cMeta.key].dataUrl) {
-          const p1Parts = parseDataUrlParts(rec.p1Photos[cMeta.key].dataUrl, 'image/jpeg');
-          const cleanName = (rec.p1Photos[cMeta.key].name || `${cMeta.key}_photo`).replace(/[^a-zA-Z0-9._-]+/g, '_');
+        if (promptNum === 1 && rec.p1Photos && rec.p1Photos[cMeta.key] && rec.p1Photos[cMeta.key].dataUrl) {
+          const p1Obj = rec.p1Photos[cMeta.key];
+          const p1Parts = parseDataUrlParts(p1Obj.dataUrl, 'image/jpeg');
+          const ext = extractExtension(p1Obj.name || p1Obj.originalName || p1Parts.mimeType, '.jpg');
           files.push({
-            fileName: `${safeCode}_${weekShort}_${cleanName}`,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum: 1,
+              itemSlug: `${cMeta.key}_photo`,
+              ext
+            }),
             mimeType: p1Parts.mimeType,
             base64Data: p1Parts.base64Data
           });
@@ -3129,9 +3256,15 @@
       // 2. Activity 3 build photo
       if (rec.buildPhoto && rec.buildPhoto.dataUrl) {
         const buildParts = parseDataUrlParts(rec.buildPhoto.dataUrl, 'image/jpeg');
-        const cleanBuildName = (rec.buildPhoto.name || 'build_photo').replace(/[^a-zA-Z0-9._-]+/g, '_');
+        const ext = extractExtension(rec.buildPhoto.name || rec.buildPhoto.originalName || buildParts.mimeType, '.jpg');
         files.push({
-          fileName: `${safeCode}_${weekShort}_Build_${cleanBuildName}`,
+          fileName: buildStandardFileName({
+            dateStr: submissionDate,
+            studyCode,
+            promptNum: 3,
+            itemSlug: 'Build_photo',
+            ext
+          }),
           mimeType: buildParts.mimeType,
           base64Data: buildParts.base64Data
         });
@@ -3140,9 +3273,15 @@
       // 3. Activity 4 action image
       if (rec.actionImage && rec.actionImage.dataUrl) {
         const actionParts = parseDataUrlParts(rec.actionImage.dataUrl, 'image/jpeg');
-        const cleanActionName = (rec.actionImage.name || 'action_image').replace(/[^a-zA-Z0-9._-]+/g, '_');
+        const ext = extractExtension(rec.actionImage.name || rec.actionImage.originalName || actionParts.mimeType, '.jpg');
         files.push({
-          fileName: `${safeCode}_${weekShort}_Action_${cleanActionName}`,
+          fileName: buildStandardFileName({
+            dateStr: submissionDate,
+            studyCode,
+            promptNum: 4,
+            itemSlug: 'Action_photo',
+            ext
+          }),
           mimeType: actionParts.mimeType,
           base64Data: actionParts.base64Data
         });
@@ -3155,9 +3294,15 @@
           const videoBlob = await resp.blob();
           const videoDataUrl = await blobToDataUrl(videoBlob);
           const videoParts = parseDataUrlParts(videoDataUrl, rec.video.mimeType || 'video/webm');
-          const cleanVideoName = (rec.video.name || 'ShowAndTell.webm').replace(/[^a-zA-Z0-9._-]+/g, '_');
+          const ext = extractExtension(rec.video.name || rec.video.originalName || videoParts.mimeType, '.webm');
           files.push({
-            fileName: cleanVideoName.startsWith(safeCode) ? cleanVideoName : `${safeCode}_${weekShort}_${cleanVideoName}`,
+            fileName: buildStandardFileName({
+              dateStr: submissionDate,
+              studyCode,
+              promptNum,
+              itemSlug: 'ShowAndTell',
+              ext
+            }),
             mimeType: videoParts.mimeType,
             base64Data: videoParts.base64Data
           });
@@ -3187,12 +3332,11 @@
 
       const rec = ensureCurrentRecord();
       const meta = PROMPT_META[appState.activePrompt];
+      const submissionDate = getAutomaticDateYYYYMMDD();
       const studyCode = getStudyCode();
       const site = document.getElementById('site-select')?.value || 'Site A';
       const facilitator = getFacilitatorName();
       const week = document.getElementById('week-select')?.value || 'Week 1';
-      const safeCode = studyCode.replace(/[^a-zA-Z0-9_-]/g, '') || 'P01';
-      const weekShort = week.replace(/\s+/g, '');
 
       appState.isSavingToDrive = true;
       const saveBtn = document.getElementById('btn-save-drive');
@@ -3203,15 +3347,24 @@
       showStatusBanner(`Saving ${studyCode} (${meta.title}) to Google Drive...`, 'info');
 
       try {
-        const summaryText = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week);
-        const files = await collectSubmissionFiles(rec, meta, safeCode, weekShort);
+        const summaryText = buildSummaryTextContent(rec, meta, studyCode, site, facilitator, week, submissionDate);
+        const summaryFileName = buildStandardFileName({
+          dateStr: submissionDate,
+          studyCode,
+          promptNum: appState.activePrompt,
+          itemSlug: 'Summary',
+          ext: '.txt'
+        });
+        const files = await collectSubmissionFiles(rec, meta, studyCode, submissionDate);
 
         const payload = {
+          submissionDate,
           studyCode,
           site,
           week,
           facilitator,
           activityTitle: meta.title,
+          summaryFileName,
           summaryText,
           files
         };
@@ -3279,6 +3432,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      refreshSummaryDateDisplay();
       initAppsScriptConfig();
       initCanvases();
       setP1CanvasLayout('grid');
